@@ -462,7 +462,7 @@
     {
       "id": "comp-mxc5oykk-ra772p",
       "name": "APM Spell Demon",
-      "description": "Set up infinite gold, preferably with [Sky Admiral Rogers] and [Proud Privateer], and/or [Brann Bronzebeard]/[Gorloc Gardener]. \nScale your shop mainly through casting the generated spells with [Dream Inquisitor] and [Ashen Corruptor], and finally consume the shop using [Batty Terrorguard].\nGenerally you'll often pivot into this from a standard [Wrath Weaver] + [Soul Rewinder] if you find an economy setup.\n\n1. If pirates are not in, [Gorloc Gardener] and [Brann Bronzebeard] can keep you surprisingly afloat.\n2. [Gorloc Gardener] doesn't have access to that much economy on tavern tier 3 outside of [Planar Telescope]. With pirates in, it can give bounties!",
+      "description": "Set up infinite gold, preferably with [Sky Admiral Rogers] and [Proud Privateer], and/or [Brann Bronzebeard]/[Gorloc Gardener]. \nScale your shop mainly through casting the generated spells with [Dream Inquisitor] and [Ashen Corruptor], and finally consume the shop using [Batty Terrorguard].\nGenerally you'll often pivot into this from a standard [Wrath Weaver] + [Soul Rewinder] if you find an economy setup.\n\nTIP:\n1. If pirates are not in, [Gorloc Gardener] and [Brann Bronzebeard] can keep you surprisingly afloat.\n2. [Gorloc Gardener] doesn't have access to that much economy on tavern tier 3 outside of [Planar Telescope]. With pirates in, it can give bounties!\n3. If Elementals are in, another way of buffing the shop is through [Living Azerite] which can quickly outscale any other comp in the game.",
       "tribe": "demon",
       "tier": "S",
       "coverCardDbfId": null,
