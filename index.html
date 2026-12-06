@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#141615" />
   <meta name="description" content="A Hearthstone Battlegrounds card library to search, filter, and browse card information." />
-  <title>Battlegrounds Card Library</title>
+  <title>BG Hub</title>
   <link rel="icon" href="./assets/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="./assets/bob-favicon.png" sizes="256x256" />
   <link rel="apple-touch-icon" href="./assets/bob-favicon.png" />
@@ -16,11 +16,33 @@
 </head>
 <body>
   <div class="app-shell">
-    <main class="main-content" id="library">
-      <div class="utility-row"><a class="source-credit-top" href="https://hsbg.cards" target="_blank" rel="noopener noreferrer">Data via HS BG Cards</a><button class="icon-button" id="refresh-button" title="Reload card data" aria-label="Reload card data">&#8635;</button></div>
+    <main class="main-content">
+      <header class="hub-header">
+        <div class="hub-header-top">
+          <h1 class="hub-title">BG Hub</h1>
+          <div class="hub-header-actions">
+            <a class="source-credit-top" href="https://hsbg.cards" target="_blank" rel="noopener noreferrer">Data via HS BG Cards</a>
+            <div class="contact-menu">
+              <button class="icon-button contact-button" type="button" title="Contact and Feedback" aria-label="Contact and Feedback" aria-describedby="contact-popover">&#128196;</button>
+              <div class="contact-popover" id="contact-popover" role="tooltip">
+                <strong>Contact / Feedback</strong>
+                <p><span>Discord</span><b>Brugdar</b></p>
+                <p><span>Twitch</span><a href="https://www.twitch.tv/brugdar_" target="_blank" rel="noopener noreferrer">Brugdar_</a></p>
+                <p><span>BattleTag</span><b>Darnell#21191</b></p>
+              </div>
+            </div>
+            <button class="icon-button" id="refresh-button" title="Reload card data" aria-label="Reload card data">&#8635;</button>
+          </div>
+        </div>
+        <nav class="hub-tabs" id="hub-tabs" role="tablist" aria-label="BG Hub sections">
+          <button class="hub-tab" id="library-tab" type="button" role="tab" aria-selected="true" aria-controls="library-panel" tabindex="0">Card Library</button>
+          <button class="hub-tab" id="comps-tab" type="button" role="tab" aria-selected="false" aria-controls="comps-panel" tabindex="-1">Comps</button>
+        </nav>
+      </header>
 
-      <section class="library-section" aria-label="Card library">
-        <div class="section-heading"><div><h1 class="site-title">BG Card Library</h1><h2>Browse cards <span class="total-count" id="total-count">— cards</span></h2></div><label class="sort-control">Sort: <select id="sort-select"><option value="tier">Tavern tier</option><option value="name">Name A–Z</option><option value="attack">Attack</option><option value="health">Health</option></select></label></div>
+      <div class="hub-panel" id="library-panel" role="tabpanel" aria-labelledby="library-tab" tabindex="0">
+        <section class="library-section" aria-label="Card library">
+        <div class="section-heading"><div><h2 class="site-title">Card Library <span class="total-count" id="total-count">— cards</span></h2></div><label class="sort-control">Sort: <select id="sort-select"><option value="tier">Tavern tier</option><option value="name">Name A–Z</option><option value="attack">Attack</option><option value="health">Health</option></select></label></div>
         <div class="toolbar"><label class="search-box"><span class="search-icon">⌕</span><input id="search-input" type="search" placeholder="Search name, text, or tribe…" autocomplete="off" /><kbd>/</kbd></label><button class="filter-toggle" id="filter-toggle" aria-expanded="true"><span>☷</span> Filters <b id="filter-count" hidden>0</b></button></div>
         <div class="filters" id="filters">
           <div class="filter-group"><span class="filter-label">CARD TYPE</span><div class="filter-options" id="type-filters"><button class="chip selected" data-value="MINION">Minions</button><button class="chip" data-value="SPELL">Tavern spells</button></div></div>
@@ -36,6 +58,100 @@
         <div class="card-grid" id="card-grid" aria-live="polite"></div>
         <div class="empty-state" id="empty-state" hidden><span>✳</span><h3>No cards match these filters</h3><p>Try changing your search or clearing the filters.</p><button class="button-secondary" id="empty-clear">Clear filters</button></div>
         <div class="load-error" id="load-error" hidden><span>◌</span><h3>Card data unavailable</h3><p>The Season 15 card list could not be loaded. Make sure the app is running on a local web server, then try again.</p><button class="button-secondary" id="retry-button">Try again</button></div>
+      </section>
+      </div>
+      <section class="hub-panel comps-panel" id="comps-panel" role="tabpanel" aria-labelledby="comps-tab" tabindex="0" hidden>
+        <p class="comp-status" id="comp-status" role="status" aria-live="polite">Loading comps…</p>
+        <div class="comp-load-error" id="comp-load-error" role="alert" hidden>
+          <p id="comp-load-error-text"></p>
+          <button class="comp-action" id="comp-retry-button" type="button">Try again</button>
+        </div>
+        <section class="comp-tier-board" aria-labelledby="comp-tier-title">
+          <div class="comp-tier-toolbar">
+            <div>
+              <h3 id="comp-tier-title">Comp tier list</h3>
+              <p class="comp-tier-maintainer">Updated/maintained by Darnell/Brugdar. Contact/feedback info top right.</p>
+            </div>
+            <label for="comp-tribe-filter">Filter by tribe
+              <select id="comp-tribe-filter"><option value="all">All tribes</option></select>
+            </label>
+          </div>
+          <div class="comp-tier-list" id="comp-tier-list"></div>
+        </section>
+        <details class="comp-manager">
+          <summary>Manage comps</summary>
+          <div class="comp-actions">
+            <button class="comp-action primary" id="comp-new-button" type="button" disabled>New comp</button>
+            <button class="comp-action" id="comp-duplicate-button" type="button" disabled>Duplicate</button>
+            <button class="comp-action danger" id="comp-delete-button" type="button" disabled>Delete</button>
+            <button class="comp-action" id="comp-import-button" type="button" disabled>Import JSON</button>
+            <input id="comp-import-file" type="file" accept="application/json,.json" hidden />
+            <button class="comp-action primary" id="comp-export-button" type="button" disabled>Export JSON</button>
+          </div>
+        <div class="comp-workspace" id="comp-workspace" hidden>
+          <aside class="comp-list-panel">
+            <h3>Your comps</h3>
+            <div class="comp-list" id="comp-list"></div>
+          </aside>
+          <div class="comp-editor" id="comp-editor" hidden>
+            <div class="comp-fields">
+              <label>Comp name<input id="comp-name" type="text" maxlength="80" autocomplete="off" /></label>
+              <label>Tribe
+                <select id="comp-tribe"></select>
+              </label>
+              <label>Tier
+                <select id="comp-tier">
+                  <option value="">Unranked</option>
+                  <option value="S">S</option>
+                  <option value="A">A</option>
+                  <option value="B">B</option>
+                  <option value="C">C</option>
+                </select>
+              </label>
+              <fieldset class="comp-complementary-tribes">
+                <legend>Good with</legend>
+                <div id="comp-complementary-tribes" class="comp-complementary-options"></div>
+                <p class="comp-complementary-hint">Select tribes that work well as a complement to this comp.</p>
+              </fieldset>
+              <label>Row artwork
+                <select id="comp-cover-card"><option value="">Automatic (first Core, or first card)</option></select>
+              </label>
+              <p class="comp-input-hint">Choose a card for the circular artwork at the left of the comp row. By default, the first Core card is used.</p>
+              <label for="comp-description">Description</label>
+              <div class="comp-description-field">
+                <textarea id="comp-description" rows="6" maxlength="2000" aria-autocomplete="list" aria-controls="comp-description-suggestions" aria-expanded="false"></textarea>
+                <div class="comp-description-suggestions" id="comp-description-suggestions" role="listbox" aria-label="Card name suggestions" hidden></div>
+              </div>
+              <p class="comp-input-hint">Type [ and begin a card name to choose a suggestion, or wrap a card name in [brackets] for a hover preview (up to 2,000 characters).</p>
+              <div class="comp-description-preview" id="comp-description-preview" aria-label="Description preview"></div>
+            </div>
+            <section class="comp-cards-section" aria-labelledby="comp-cards-title">
+              <div class="comp-section-heading">
+                <h3 id="comp-cards-title">Cards <span id="comp-card-count">0</span></h3>
+                <p>Drag cards to reorder. Mark Enabler independently from Core, Addon, or Timewarps.</p>
+              </div>
+              <div class="comp-card-groups" id="comp-card-list"></div>
+              <p class="comp-no-cards" id="comp-no-cards" hidden>No cards added yet. Search below to add cards.</p>
+            </section>
+            <section class="comp-picker" aria-labelledby="comp-picker-title">
+              <h3 id="comp-picker-title">Add cards</h3>
+              <label class="comp-search-label" for="comp-card-role">Add new cards as</label>
+              <select id="comp-card-role" class="comp-card-role">
+                <option value="core">Core</option>
+                <option value="addon">Addon</option>
+                <option value="timewarp">Timewarps</option>
+              </select>
+              <label class="comp-search-label" for="comp-card-search">Search by card name, text, or tribe</label>
+              <input id="comp-card-search" class="comp-card-search" type="search" autocomplete="off" placeholder="Start typing a card name…" />
+              <div class="comp-card-results" id="comp-card-results" aria-live="polite"></div>
+            </section>
+          </div>
+          <div class="comp-empty" id="comp-empty">
+            <h3>No comp selected</h3>
+            <p>Create a comp to get started, or import an existing <code>comps.json</code> file.</p>
+          </div>
+        </div>
+        </details>
       </section>
       <footer class="footer-note">Card data and artwork via <a href="https://hsbg.cards" target="_blank" rel="noopener noreferrer">HS BG Cards</a>. Hearthstone card art and game content &copy; Blizzard Entertainment.</footer>
     </main>

@@ -1,0 +1,463 @@
+{
+  "version": 8,
+  "comps": [
+    {
+      "id": "comp-mxatiwpf-caz3s0",
+      "name": "EoT Spell Murloc",
+      "description": "Buff one AOE* spell ([Deepwater Clan] or [Natural Blessing]) in your hand using [Squirky] and/or [Felfire Conjurer]. \nThen use [Bloodfin Scholar] to cast this multiple times using [Balinda Stonehearth] and [Drakkari Enchanter]. \nPreferably you buff other good murlocs such as [Apprentice of Sefin] or [Costume Enthusiast].\n\nTIP: \n1. Note that [Deepwater Clan] and [Natural Blessing] are targeted spells, and are therefore triggered by [Balinda Stonehearth]. Other spells like [Azerite Empowerment] can also be used, but won't scale with Balinda. Lower tier spells will also be easier to scale early on with [Squirky].\n\n* = Area-of-Effect",
+      "tribe": "murloc",
+      "tier": "A",
+      "coverCardDbfId": null,
+      "complementaryTribes": [
+        "dragon"
+      ],
+      "cards": [
+        {
+          "dbfId": 134557,
+          "role": "core",
+          "enabler": true
+        },
+        {
+          "dbfId": 130298,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 101314,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 131218,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 120681,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 120299,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 116025,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 104472,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 135912,
+          "role": "timewarp",
+          "enabler": false
+        }
+      ]
+    },
+    {
+      "id": "comp-mxax0oyl-3rqxhr",
+      "name": "Overflow Undead",
+      "description": "Stack [Unholy Ritual]s on one designated Undead using [Scaretaker], and attempt to trigger the Deathrattles using [Monstrous Macaw]. \nThen use [Catacomb Crasher] and [Thundering Abomination] to transform the unsuccesfully spawed (overflowing) units into stats. \nMultiply the Deathrattles using [Titus Rivendare].\n\nTIP: \n1. Try to stack your [Unholy Ritual]s on a useful Undead such as [Wintergrasp Ghoul] for extra economy.\n2. Use [Balinda Stonehearth] to apply [Unholy Ritual]s faster.\n3. [Titus Rivendare] stack with it's own effect (unlike for example [Brann Bronzebeard] and [Drakkari Enchanter]) so you can add multiple copies.",
+      "tribe": "undead",
+      "tier": "S",
+      "coverCardDbfId": null,
+      "complementaryTribes": [
+        "beast"
+      ],
+      "cards": [
+        {
+          "dbfId": 114379,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 97408,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 135238,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 113156,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 62230,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 130298,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 126955,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 135906,
+          "role": "timewarp",
+          "enabler": false
+        },
+        {
+          "dbfId": 127443,
+          "role": "timewarp",
+          "enabler": false
+        }
+      ]
+    },
+    {
+      "id": "comp-mxay6j8e-jl9a19",
+      "name": "Elder Moonbeast Beast",
+      "description": "Generate spells ([Tavern Dish Banana]s) to cast on your [Elder Moonbeast] to increase your beasts aura buff. \nMultiply spells cast with [Balinda Stonehearth], and generate spells using [Flying Monkey] combined with [Monstrous Macaw].\nFinish the comp with preferably reborned [Sewer Lord]s in the back, and potentially also [Banana Slamma] if needed.\n\nTIP:\n1. You won't really need [Titus Rivendare] since golden [Monstrous Macaw] + [Flying Monkey] already will (more than) fill your hand during combat, not even taking into account reborns. Titus can also grief the reborn on your [Sewer Lord]s, especially if you want boardspace for [Banana Slamma] to counter stat comps.\n2. Against token comps (Undead, Beast, Mechs* etc.) you might wanna finish on more spawn cards, for example [Sewer Rat] and [Ghastcoiler] instead of [Banana Slamma].",
+      "tribe": "beast",
+      "tier": "B",
+      "coverCardDbfId": null,
+      "complementaryTribes": [],
+      "cards": [
+        {
+          "dbfId": 136129,
+          "role": "core",
+          "enabler": true
+        },
+        {
+          "dbfId": 130298,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 136125,
+          "role": "core",
+          "enabler": true
+        },
+        {
+          "dbfId": 62230,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 130996,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 98824,
+          "role": "addon",
+          "enabler": false
+        }
+      ]
+    },
+    {
+      "id": "comp-mxayth12-s37plc",
+      "name": "APM Bounty Pirate",
+      "description": "Try to go infinite* by generating a lot of Bounty spells using [Sky Admiral Rogers] together with [Proud Privateer] and spending your gold efficently.\nOnce we have enough economy we want to translate the spells+gold into some sort of scaling, either by staying within pirates with [Wizened Captain], or utlizing other tribes in the lobby using pay-off cards such as [Fire-Forged Evoker], [Forsaken Weaver], [Batty Terrorguard], [Dream Inquisitor] or [Living Azerite].\nIf we stay pure pirates we want some sort of scaling for our spells, either through [Brann Bronzebeard] and cycle cards like [Draconic Warden]/[Shoalfin Mystic]/[Intrepid Botanist] or/and [Felfire Conjurer]. \nFor economy we're mainly looking for: [Wealthy Bounty] and [Friendly Bounty], also known as 'yellow' and 'blue' bounty.\n\nTIP:\n1. [Brann Bronzebeard] helps us with spending gold more efficiently, effectively making a lot of battlecries such as [Rodeo Performer], [Draconic Warden], [Primalfin Lookout], [Ominous Ooze] and especially [Shipwrecked Rascal] more than free - and therefore contributing more towards our [Sky Admiral Rogers].\n2.  It is very possible to be unlucky and not generate any [Wealthy Bounty] or [Friendly Bounty] for a while, so be aware of not spending gold too aggresively if you start running low. With experience you'll get a feel for this. Sometimes the game is gonna be against you though, and the turn will end faster than expected.\n3. Pivoting to other comps vary in difficulty. Keeping a [Forsaken Weaver] while you scale your pirates is not too difficult, but making a pivot into demons with [Batty Terrorguard] requires a bit more planning around your board space and shop buffs. [Living Azerite] also doesn't come with any direct scaling, and need separate pay-off units.\n4. Try to avoid playing units with too long animations.\n\n* = infinite means the point at where we generate more money than we spend, basically keeping us a float until the turn timer is up.",
+      "tribe": "pirate",
+      "tier": "A",
+      "coverCardDbfId": null,
+      "complementaryTribes": [
+        "dragon",
+        "undead"
+      ],
+      "cards": [
+        {
+          "dbfId": 122516,
+          "role": "core",
+          "enabler": true
+        },
+        {
+          "dbfId": 122520,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 96786,
+          "role": "core",
+          "enabler": true
+        },
+        {
+          "dbfId": 122921,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 126733,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 120301,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 116697,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 107939,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 120299,
+          "role": "addon",
+          "enabler": true
+        },
+        {
+          "dbfId": 135989,
+          "role": "timewarp",
+          "enabler": false
+        },
+        {
+          "dbfId": 135912,
+          "role": "timewarp",
+          "enabler": false
+        }
+      ]
+    },
+    {
+      "id": "comp-mxb0cx9c-w1f0x7",
+      "name": "EoT Dragons - Nether Drake",
+      "description": "Start by finding and scaling an early [Nether Drake]. \nSpeed up it's scaling using [Drakkari Enchanter] and [Efficient Engineer]s.\nFill up the rest of your board with other synergistic dragons such as [Twilight Traverser], [Ignition Specialist] etc.\n\nTIP:\n1. Try to stack eventual [Echoing Roar]s on your [Nether Drake] using [Reverber Drake]. When you use [Efficient Engineer] these will also be triggered for a lot of extra stats. These are multiplied by both [Balinda Stonehearth] and [Brann Bronzebeard].",
+      "tribe": "dragon",
+      "tier": "A",
+      "coverCardDbfId": null,
+      "complementaryTribes": [],
+      "cards": [
+        {
+          "dbfId": 92397,
+          "role": "core",
+          "enabler": true
+        },
+        {
+          "dbfId": 116025,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 101314,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 134535,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 105852,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 116023,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 136445,
+          "role": "timewarp",
+          "enabler": false
+        },
+        {
+          "dbfId": 136407,
+          "role": "timewarp",
+          "enabler": false
+        }
+      ]
+    },
+    {
+      "id": "comp-mxb0prik-82v9ny",
+      "name": "EoT Dragons - Spells",
+      "description": "Scale your spells either through [Felfire Conjurer] or Chromadrakes from [Twilight Traverser]/[Draconic Warden].\nWe want to trigger [Twilight Traverser] using [Drakkari Enchanter] and [Efficient Engineer] to amplify the spell scaling and generate more Chromadrakes.\nEventually we wanna add [Scaled Sovereign] and activate it as much as possible, and scale our EoT value exponentially. \n\nTIP:\n1. Try to stack eventual [Echoing Roar] from [Reverber Drake] on one designated EoT Dragon, such that we maximize the value from our [Efficient Engineer] activations.\n",
+      "tribe": "dragon",
+      "tier": "A",
+      "coverCardDbfId": null,
+      "complementaryTribes": [],
+      "cards": [
+        {
+          "dbfId": 134533,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 134535,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 116025,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 101314,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 120299,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 136407,
+          "role": "timewarp",
+          "enabler": false
+        },
+        {
+          "dbfId": 136445,
+          "role": "timewarp",
+          "enabler": false
+        },
+        {
+          "dbfId": 136447,
+          "role": "timewarp",
+          "enabler": false
+        }
+      ]
+    },
+    {
+      "id": "comp-mxbz6ya3-2mclg5",
+      "name": "Divine Shield Mech",
+      "description": "Trash",
+      "tribe": "mech",
+      "tier": "C",
+      "coverCardDbfId": null,
+      "complementaryTribes": [],
+      "cards": [
+        {
+          "dbfId": 135013,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 135023,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 123644,
+          "role": "addon",
+          "enabler": true
+        },
+        {
+          "dbfId": 98592,
+          "role": "addon",
+          "enabler": true
+        },
+        {
+          "dbfId": 136296,
+          "role": "timewarp",
+          "enabler": false
+        }
+      ]
+    },
+    {
+      "id": "comp-mxc0dzz7-9pm524",
+      "name": "EoT Keyword Quilboar",
+      "description": "Buff your gems, preferably through [Sanguine Refiner], [Prickly Piper] and/or by cycling [Fearless Foodie]s/[Moon-Bacon Jazzer]s. \nWhen you find [Earthsong Shaman] you need to give it keywords: \n1. Taunt is the easiest, usually found through various tavern spells. \n2. Divine Shield can be given with [Hog Watcher].\n3. Reborn is generated from [Redtusk Thornraiser]. Preferably this is already on your board.\n[Drakkari Enchanter] then doubles all your scaling. [Efficient Engineer] gives a lot of extra scaling during turns.\n\nTIP:\n1. [Earthsong Shaman] buffs all your minions, not only Quilboars, so there is no problem filling your board with [Efficient Engineer]s and [Drakkari Enchanter].\n2. You can also use [Temple Keeper] to give your [Earthsong Shaman] additional keywords, not typically generated through the Blood Gem package. ",
+      "tribe": "quilboar",
+      "tier": "B",
+      "coverCardDbfId": null,
+      "complementaryTribes": [
+        "dragon"
+      ],
+      "cards": [
+        {
+          "dbfId": 130149,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 101314,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 122566,
+          "role": "addon",
+          "enabler": true
+        },
+        {
+          "dbfId": 136053,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 130153,
+          "role": "addon",
+          "enabler": true
+        },
+        {
+          "dbfId": 135966,
+          "role": "timewarp",
+          "enabler": false
+        }
+      ]
+    },
+    {
+      "id": "comp-mxc0tp39-1sk2lu",
+      "name": "Ooze Abberation",
+      "description": "*Coming soon*",
+      "tribe": "aberration",
+      "tier": "S",
+      "coverCardDbfId": null,
+      "complementaryTribes": [],
+      "cards": [
+        {
+          "dbfId": 135985,
+          "role": "core",
+          "enabler": true
+        },
+        {
+          "dbfId": 134615,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 135981,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 97408,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 136344,
+          "role": "addon",
+          "enabler": true
+        },
+        {
+          "dbfId": 134613,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 134609,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 135987,
+          "role": "timewarp",
+          "enabler": false
+        }
+      ]
+    }
+  ]
+}
