@@ -458,6 +458,80 @@
           "enabler": false
         }
       ]
+    },
+    {
+      "id": "comp-mxc5oykk-ra772p",
+      "name": "APM Spell Demon",
+      "description": "Set up infinite gold, preferably with [Sky Admiral Rogers] and [Proud Privateer], and/or [Brann Bronzebeard]/[Gorloc Gardener]. \nScale your shop mainly through casting the generated spells with [Dream Inquisitor] and [Ashen Corruptor], and finally consume the shop using [Batty Terrorguard].\nGenerally you'll often pivot into this from a standard [Wrath Weaver] + [Soul Rewinder] if you find an economy setup.\n\n1. If pirates are not in, [Gorloc Gardener] and [Brann Bronzebeard] can keep you surprisingly afloat.\n2. [Gorloc Gardener] doesn't have access to that much economy on tavern tier 3 outside of [Planar Telescope]. With pirates in, it can give bounties!",
+      "tribe": "demon",
+      "tier": "S",
+      "coverCardDbfId": null,
+      "complementaryTribes": [
+        "murloc",
+        "pirate"
+      ],
+      "cards": [
+        {
+          "dbfId": 120664,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 116697,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 121687,
+          "role": "core",
+          "enabler": true
+        },
+        {
+          "dbfId": 96786,
+          "role": "core",
+          "enabler": false
+        },
+        {
+          "dbfId": 122516,
+          "role": "addon",
+          "enabler": true
+        },
+        {
+          "dbfId": 122520,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 134555,
+          "role": "addon",
+          "enabler": true
+        },
+        {
+          "dbfId": 107939,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 130298,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 134523,
+          "role": "addon",
+          "enabler": false
+        },
+        {
+          "dbfId": 136435,
+          "role": "timewarp",
+          "enabler": false
+        },
+        {
+          "dbfId": 127771,
+          "role": "timewarp",
+          "enabler": false
+        }
+      ]
     }
   ]
 }
