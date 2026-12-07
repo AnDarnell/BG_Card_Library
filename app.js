@@ -25,6 +25,7 @@
     cardList: $('#comp-card-list'), noCards: $('#comp-no-cards'), cardSearch: $('#comp-card-search'), cardResults: $('#comp-card-results'),
   };
   const state = { cards: [], comps: [], compsLoaded: false, compsDirty: false, selectedCompId: null, compSearch: '', compTribeFilter: 'all', type: 'MINION', mode: 'SOLO', tribe: 'all', tier: 'all', keyword: 'all', search: '', sort: 'tier', includeTimewarp: false };
+  let draggedCompId = null;
   let descriptionSuggestionMatches = [];
   let activeDescriptionSuggestion = -1;
   const tribeNames = { ABERRATION: 'Aberrations', BEAST: 'Beast', DEMON: 'Demon', DRAGON: 'Dragon', ELEMENTAL: 'Elemental', MECHANICAL: 'Mech', MECH: 'Mech', MURLOC: 'Murloc', NAGA: 'Naga*', PIRATE: 'Pirate', QUILBOAR: 'Quilboar', UNDEAD: 'Undead', NEUTRAL: 'Neutral', ALL: 'All', PET: 'Pet' };
@@ -216,7 +217,7 @@
       throw new Error('Expected a version 1 through 8 comps file with a comps array.');
     }
     const compIds = new Set();
-    return payload.comps.map((comp, index) => {
+    const comps = payload.comps.map((comp, index) => {
       if (!comp || typeof comp !== 'object' || Array.isArray(comp)) {
         throw new Error(`Comp ${index + 1} must be an object.`);
       }
@@ -227,6 +228,9 @@
       compIds.add(id);
       if (comp.description !== undefined && typeof comp.description !== 'string') {
         throw new Error(`The description for "${name}" must be text.`);
+      }
+      if (comp.sortOrder !== undefined && (!Number.isInteger(comp.sortOrder) || comp.sortOrder < 0)) {
+        throw new Error(`The sort order for "${name}" must be a non-negative integer.`);
       }
       if (!Array.isArray(comp.cards)) throw new Error(`The cards for "${name}" must be an array.`);
       const cards = comp.cards.map((entry, cardIndex) => {
@@ -266,8 +270,35 @@
         throw new Error(`The complementary tribes for "${name}" are invalid.`);
       }
       const complementaryTribes = [...new Set(importedComplementaryTribes)].filter((value) => value !== tribe);
-      return { id, name, description: comp.description || '', tribe, tier, coverCardDbfId, complementaryTribes, cards };
+      return { id, name, description: comp.description || '', tribe, tier, sortOrder: comp.sortOrder ?? null, coverCardDbfId, complementaryTribes, cards };
     });
+    return normalizeCompSortOrders(comps);
+  }
+
+  function compareCompSortOrder(a, b) {
+    return a.sortOrder - b.sortOrder || a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+  }
+
+  function normalizeCompSortOrders(comps) {
+    compTierOrder.forEach((tier) => {
+      const tierComps = comps.filter((comp) => comp.tier === tier);
+      tierComps.sort((a, b) => {
+        const aHasOrder = Number.isInteger(a.sortOrder);
+        const bHasOrder = Number.isInteger(b.sortOrder);
+        if (aHasOrder && bHasOrder) return compareCompSortOrder(a, b);
+        if (aHasOrder) return -1;
+        if (bHasOrder) return 1;
+        return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+      });
+      tierComps.forEach((comp, index) => { comp.sortOrder = index; });
+    });
+    return comps;
+  }
+
+  function nextCompSortOrder(tier, excludedComp = null) {
+    return state.comps
+      .filter((comp) => comp !== excludedComp && comp.tier === tier)
+      .reduce((maxOrder, comp) => Math.max(maxOrder, comp.sortOrder), -1) + 1;
   }
 
   function selectedComp() {
@@ -401,7 +432,7 @@
     return `<details class="tier-comp" data-comp-id="${escapeHtml(comp.id)}" data-tribe="${escapeHtml(comp.tribe)}"${openCompIds.has(comp.id) ? ' open' : ''}>
       <summary>
         ${coverImage}
-        <span class="tier-comp-title"><strong>${escapeHtml(comp.name)}</strong><span class="tier-comp-tribe" data-tribe="${escapeHtml(comp.tribe)}">${compTribeNames[comp.tribe]}</span>${goodWithSummary}</span>
+        <span class="tier-comp-title"><button type="button" class="tier-comp-order-handle" draggable="true" aria-label="Reorder ${escapeHtml(comp.name)} within its tier; use arrow keys to move" title="Drag to reorder; use arrow keys to move">⠿</button><strong>${escapeHtml(comp.name)}</strong><span class="tier-comp-tribe" data-tribe="${escapeHtml(comp.tribe)}">${compTribeNames[comp.tribe]}</span>${goodWithSummary}</span>
         <span class="tier-comp-excerpt">${escapeHtml(compDescriptionExcerpt(comp.description))}</span>
         <span class="tier-comp-preview" aria-label="Core card previews">${cardPreview}${cardPreviewRemainder ? `<span class="tier-comp-preview-more">+${cardPreviewRemainder}</span>` : ''}</span>
       </summary>
@@ -422,7 +453,7 @@
     compEls.tierList.innerHTML = compTierOrder.map((tier) => {
       const comps = visibleComps
         .filter((comp) => comp.tier === tier)
-        .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+        .sort(compareCompSortOrder);
       const label = tier || 'Unranked';
       const entries = comps.length
         ? comps.map((comp) => renderTierComp(comp, openCompIds)).join('')
@@ -432,6 +463,37 @@
         <div class="comp-tier-comps">${entries}</div>
       </section>`;
     }).join('');
+  }
+
+  function moveCompWithinTier(compId, targetCompId, after, restoreFocus = false) {
+    const comp = state.comps.find((entry) => entry.id === compId);
+    const targetComp = state.comps.find((entry) => entry.id === targetCompId);
+    if (!comp || !targetComp || comp === targetComp || comp.tier !== targetComp.tier) return false;
+
+    const orderedComps = state.comps.filter((entry) => entry.tier === comp.tier).sort(compareCompSortOrder);
+    const fromIndex = orderedComps.indexOf(comp);
+    const reorderedComps = orderedComps.filter((entry) => entry !== comp);
+    const targetIndex = reorderedComps.indexOf(targetComp);
+    const toIndex = targetIndex + Number(after);
+    if (fromIndex === toIndex) return false;
+
+    reorderedComps.splice(toIndex, 0, comp);
+    reorderedComps.forEach((entry, index) => { entry.sortOrder = index; });
+    renderTierList();
+    if (restoreFocus) {
+      [...compEls.tierList.querySelectorAll('.tier-comp-order-handle')]
+        .find((handle) => handle.closest('.tier-comp')?.dataset.compId === comp.id)
+        ?.focus();
+    }
+    markCompsDirty('Comp order changed. Export JSON to save your changes.');
+    return true;
+  }
+
+  function clearCompDragState() {
+    compEls.tierList.querySelectorAll('.tier-comp').forEach((comp) => {
+      comp.classList.remove('is-dragging', 'drop-before', 'drop-after');
+    });
+    draggedCompId = null;
   }
 
   function cardSummary(card) {
@@ -844,6 +906,88 @@
       if (reference) showReference(reference.dataset.referenceId, reference);
     });
   });
+  compEls.tierList.addEventListener('click', (event) => {
+    if (!event.target.closest('.tier-comp-order-handle')) return;
+    event.preventDefault();
+    event.stopPropagation();
+  });
+  compEls.tierList.addEventListener('keydown', (event) => {
+    const handle = event.target.closest('.tier-comp-order-handle');
+    if (!handle || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const compElement = handle.closest('.tier-comp');
+    const comp = state.comps.find((entry) => entry.id === compElement?.dataset.compId);
+    if (!comp) return;
+    const orderedComps = state.comps.filter((entry) => entry.tier === comp.tier).sort(compareCompSortOrder);
+    const index = orderedComps.indexOf(comp);
+    const direction = event.key === 'ArrowDown' ? 1 : -1;
+    const targetComp = orderedComps[index + direction];
+    if (targetComp) moveCompWithinTier(comp.id, targetComp.id, direction > 0, true);
+  });
+  compEls.tierList.addEventListener('dragstart', (event) => {
+    const handle = event.target.closest('.tier-comp-order-handle');
+    const compElement = handle?.closest('.tier-comp');
+    if (!compElement || !event.dataTransfer) return;
+    draggedCompId = compElement.dataset.compId;
+    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData('text/plain', draggedCompId);
+    compElement.classList.add('is-dragging');
+  });
+  function compDropTarget(event) {
+    const tierRow = event.target.closest('.comp-tier-row');
+    if (!tierRow) return null;
+    const hoveredComp = event.target.closest('.tier-comp');
+    if (hoveredComp) {
+      return {
+        element: hoveredComp,
+        after: event.clientY >= hoveredComp.getBoundingClientRect().top + hoveredComp.offsetHeight / 2,
+      };
+    }
+    const comps = [...tierRow.querySelectorAll('.tier-comp')];
+    for (const comp of comps) {
+      if (event.clientY < comp.getBoundingClientRect().top + comp.offsetHeight / 2) {
+        return { element: comp, after: false };
+      }
+    }
+    return comps.length ? { element: comps[comps.length - 1], after: true } : null;
+  }
+  compEls.tierList.addEventListener('dragover', (event) => {
+    const dropTarget = compDropTarget(event);
+    const targetElement = dropTarget?.element;
+    const movingComp = state.comps.find((comp) => comp.id === draggedCompId);
+    const targetComp = state.comps.find((comp) => comp.id === targetElement?.dataset.compId);
+    if (!movingComp || !targetComp || movingComp === targetComp || movingComp.tier !== targetComp.tier) {
+      compEls.tierList.querySelectorAll('.drop-before, .drop-after').forEach((item) => item.classList.remove('drop-before', 'drop-after'));
+      return;
+    }
+    event.preventDefault();
+    if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
+    compEls.tierList.querySelectorAll('.drop-before, .drop-after').forEach((item) => item.classList.remove('drop-before', 'drop-after'));
+    const position = dropTarget.after ? 'drop-after' : 'drop-before';
+    targetElement.classList.add(position);
+  });
+  compEls.tierList.addEventListener('dragleave', (event) => {
+    const targetElement = event.target.closest('.tier-comp');
+    if (targetElement && !targetElement.contains(event.relatedTarget)) {
+      targetElement.classList.remove('drop-before', 'drop-after');
+    }
+  });
+  compEls.tierList.addEventListener('drop', (event) => {
+    const dropTarget = compDropTarget(event);
+    const targetElement = dropTarget?.element;
+    const targetCompId = targetElement?.dataset.compId;
+    if (!draggedCompId || !targetCompId) return;
+    const movingComp = state.comps.find((comp) => comp.id === draggedCompId);
+    const targetComp = state.comps.find((comp) => comp.id === targetCompId);
+    if (!movingComp || !targetComp || movingComp.tier !== targetComp.tier) return;
+    event.preventDefault();
+    const after = dropTarget.after;
+    const compId = draggedCompId;
+    clearCompDragState();
+    moveCompWithinTier(compId, targetCompId, after);
+  });
+  compEls.tierList.addEventListener('dragend', clearCompDragState);
   document.addEventListener('click', (event) => { if (!event.target.closest('.card-reference') && !event.target.closest('#reference-popover')) els.referencePopover.hidden = true; });
   els.modal.addEventListener('click', (event) => {
     const button = event.target.closest('[data-action]'); if (!button) return;
@@ -892,7 +1036,7 @@
   });
   compEls.newButton.addEventListener('click', () => {
     if (!state.compsLoaded) return;
-    const comp = { id: createCompId(), name: 'New comp', description: '', tribe: 'other', tier: '', coverCardDbfId: null, complementaryTribes: [], cards: [] };
+    const comp = { id: createCompId(), name: 'New comp', description: '', tribe: 'other', tier: '', sortOrder: nextCompSortOrder(''), coverCardDbfId: null, complementaryTribes: [], cards: [] };
     state.comps.push(comp);
     state.selectedCompId = comp.id;
     state.compSearch = '';
@@ -903,7 +1047,7 @@
   compEls.duplicateButton.addEventListener('click', () => {
     const comp = selectedComp();
     if (!comp) return;
-    const copy = { ...comp, id: createCompId(), name: `Copy of ${comp.name}`, complementaryTribes: [...comp.complementaryTribes], cards: comp.cards.map((entry) => ({ ...entry })) };
+    const copy = { ...comp, id: createCompId(), name: `Copy of ${comp.name}`, sortOrder: nextCompSortOrder(comp.tier), complementaryTribes: [...comp.complementaryTribes], cards: comp.cards.map((entry) => ({ ...entry })) };
     state.comps.splice(state.comps.indexOf(comp) + 1, 0, copy);
     state.selectedCompId = copy.id;
     state.compSearch = '';
@@ -916,6 +1060,7 @@
     if (!comp || !window.confirm(`Delete "${comp.name}"? This will be included in the next JSON export.`)) return;
     const compIndex = state.comps.indexOf(comp);
     state.comps.splice(compIndex, 1);
+    normalizeCompSortOrders(state.comps);
     state.selectedCompId = state.comps[Math.min(compIndex, state.comps.length - 1)]?.id || null;
     state.compSearch = '';
     renderComps();
@@ -1002,6 +1147,8 @@
     const comp = selectedComp();
     if (!comp) return;
     comp.tier = compEls.tier.value;
+    comp.sortOrder = nextCompSortOrder(comp.tier, comp);
+    normalizeCompSortOrders(state.comps);
     renderTierList();
     markCompsDirty();
   });
