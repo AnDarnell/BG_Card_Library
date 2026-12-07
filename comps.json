@@ -361,6 +361,11 @@
           "enabler": true
         },
         {
+          "dbfId": 130298,
+          "role": "addon",
+          "enabler": false
+        },
+        {
           "dbfId": 136296,
           "role": "timewarp",
           "enabler": false
